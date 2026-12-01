@@ -1,0 +1,14 @@
+# Configuración de Netlify: sitio estático, sin compilación.
+[build]
+  publish = "."
+
+# El HTML siempre se revisa en cada visita, así los cambios se ven de inmediato.
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
